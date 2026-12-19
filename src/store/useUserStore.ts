@@ -8,6 +8,9 @@ interface UserState {
   quizScores: Record<string, number>;
   completedAssemblies: string[];
   componentIdHighScore: number;
+  completedTutorialSteps: string[];
+  tutorialCompleted: boolean;
+  tutorialBannerDismissed: boolean;
 
   toggleFavorite: (slug: string) => void;
   isFavorite: (slug: string) => boolean;
@@ -16,6 +19,10 @@ interface UserState {
   recordQuizScore: (quizId: string, pct: number) => void;
   markAssemblyCompleted: (slug: string) => void;
   updateComponentIdHighScore: (score: number) => void;
+  markTutorialStepDone: (stepId: string) => void;
+  completeTutorial: () => void;
+  dismissTutorialBanner: () => void;
+  resetTutorial: () => void;
   clearHistory: () => void;
 }
 
@@ -28,6 +35,9 @@ export const useUserStore = create<UserState>()(
       quizScores: {},
       completedAssemblies: [],
       componentIdHighScore: 0,
+      completedTutorialSteps: [],
+      tutorialCompleted: false,
+      tutorialBannerDismissed: false,
 
       toggleFavorite: (slug) =>
         set((s) => ({
@@ -72,6 +82,25 @@ export const useUserStore = create<UserState>()(
         set((s) => ({
           componentIdHighScore: Math.max(s.componentIdHighScore, score),
         })),
+
+      markTutorialStepDone: (stepId) =>
+        set((s) => ({
+          completedTutorialSteps: s.completedTutorialSteps.includes(stepId)
+            ? s.completedTutorialSteps
+            : [...s.completedTutorialSteps, stepId],
+        })),
+
+      completeTutorial: () =>
+        set({ tutorialCompleted: true, tutorialBannerDismissed: true }),
+
+      dismissTutorialBanner: () => set({ tutorialBannerDismissed: true }),
+
+      resetTutorial: () =>
+        set({
+          completedTutorialSteps: [],
+          tutorialCompleted: false,
+          tutorialBannerDismissed: false,
+        }),
 
       clearHistory: () => set({ recentlyViewed: [] }),
     }),

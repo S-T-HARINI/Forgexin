@@ -42,6 +42,7 @@ export function Footer() {
             <li><Link href="/explore" className="hover:text-amber-accent">Specimen Catalogue</Link></li>
             <li><Link href="/lab" className="hover:text-amber-accent">Engineering Lab</Link></li>
             <li><Link href="/learn" className="hover:text-amber-accent">Advanced Learning</Link></li>
+            <li><Link href="/tutorial" className="hover:text-amber-accent">Interactive Tutorial</Link></li>
             <li><Link href="/discover" className="hover:text-amber-accent">Knowledge Graph</Link></li>
             <li><Link href="/about" className="hover:text-amber-accent">Mission & Architecture</Link></li>
           </ul>

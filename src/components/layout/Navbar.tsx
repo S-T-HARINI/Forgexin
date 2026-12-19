@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Cog, Search, Sparkles, Menu, X } from 'lucide-react';
+import { Cog, Search, Sparkles, HelpCircle, Menu, X } from 'lucide-react';
 import { useViewerStore } from '@/store/useViewerStore';
 import { cn } from '@/lib/utils/engineering';
 
@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: '/explore', label: 'Explore' },
   { href: '/lab', label: 'Lab' },
   { href: '/learn', label: 'Learn' },
+  { href: '/tutorial', label: 'Tutorial' },
   { href: '/discover', label: 'Discover' },
   { href: '/about', label: 'About' },
 ];
@@ -21,6 +22,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleCommandPalette = useViewerStore((s) => s.toggleCommandPalette);
   const toggleAssistant = useViewerStore((s) => s.toggleAssistant);
+  const openTutorial = useViewerStore((s) => s.openTutorial);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -89,6 +91,17 @@ export function Navbar() {
             <kbd className="hidden rounded border border-steel-border bg-obsidian px-1.5 py-0.5 font-mono text-[10px] sm:inline">
               Ctrl K
             </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openTutorial(undefined, 'modal')}
+            className="flex items-center gap-1 rounded-lg border border-steel-border bg-gunmetal px-2.5 py-1.5 text-xs text-slate-muted transition hover:border-cyan-accent/50 hover:text-cyan-accent"
+            title="Open interactive tutorial (?)"
+            aria-label="Open interactive platform tutorial"
+          >
+            <HelpCircle className="h-3.5 w-3.5" />
+            <span className="hidden xl:inline">Guide</span>
           </button>
 
           <button

@@ -39,6 +39,9 @@ interface ViewerState {
 
   assistantOpen: boolean;
   commandPaletteOpen: boolean;
+  tutorialOpen: boolean;
+  tutorialMode: 'modal' | 'docked';
+  tutorialStepIndex: number;
 
   setPlaying: (playing: boolean) => void;
   togglePlaying: () => void;
@@ -76,6 +79,10 @@ interface ViewerState {
   toggleAssistant: () => void;
   setCommandPaletteOpen: (open: boolean) => void;
   toggleCommandPalette: () => void;
+  openTutorial: (stepIndex?: number, mode?: 'modal' | 'docked') => void;
+  closeTutorial: () => void;
+  setTutorialMode: (mode: 'modal' | 'docked') => void;
+  setTutorialStepIndex: (index: number) => void;
 
   initForSpecimen: (opts: { rpm: number; cameraPreset: CameraPreset }) => void;
   resetViewer: () => void;
@@ -111,6 +118,9 @@ export const useViewerStore = create<ViewerState>((set) => ({
   cameraTrigger: 0,
   assistantOpen: false,
   commandPaletteOpen: false,
+  tutorialOpen: false,
+  tutorialMode: 'modal',
+  tutorialStepIndex: 0,
 
   setPlaying: (playing) => set({ playing, manualPhaseMode: false }),
   togglePlaying: () =>
@@ -166,6 +176,15 @@ export const useViewerStore = create<ViewerState>((set) => ({
   setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
   toggleCommandPalette: () =>
     set((s) => ({ commandPaletteOpen: !s.commandPaletteOpen })),
+  openTutorial: (stepIndex, mode = 'modal') =>
+    set((s) => ({
+      tutorialOpen: true,
+      tutorialMode: mode,
+      tutorialStepIndex: stepIndex ?? s.tutorialStepIndex,
+    })),
+  closeTutorial: () => set({ tutorialOpen: false }),
+  setTutorialMode: (tutorialMode) => set({ tutorialMode }),
+  setTutorialStepIndex: (tutorialStepIndex) => set({ tutorialStepIndex }),
 
   initForSpecimen: ({ rpm, cameraPreset }) =>
     set((s) => ({
