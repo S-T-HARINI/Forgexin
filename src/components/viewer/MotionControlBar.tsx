@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { Play, Pause, ArrowLeftRight, MoveUpRight } from 'lucide-react';
 import { useViewerStore } from '@/store/useViewerStore';
 import type { SpecimenRecord } from '@/types/specimen';
@@ -19,6 +20,27 @@ export function MotionControlBar({ specimen }: { specimen: SpecimenRecord }) {
   const toggleVectors = useViewerStore((s) => s.toggleVectors);
 
   const deg = Math.round(((radToDeg(phaseAngle) % 360) + 360) % 360);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (
+        tag === 'input' ||
+        tag === 'textarea' ||
+        tag === 'select' ||
+        tag === 'button' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      e.preventDefault();
+      togglePlaying();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [togglePlaying]);
 
   return (
     <div className="pointer-events-auto flex flex-wrap items-center gap-3 rounded-xl border border-steel-border bg-gunmetal/90 px-3 py-2.5 backdrop-blur-md">

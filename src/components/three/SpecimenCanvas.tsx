@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
+import { AdaptiveDpr } from '@react-three/drei';
 import { StudioEnvironment } from './StudioEnvironment';
 import { CameraRig } from './CameraRig';
 import { WorkshopStage } from './WorkshopStage';
@@ -86,6 +87,7 @@ export default function SpecimenCanvas({
       <Canvas
         shadows
         dpr={[1, 2]}
+        performance={{ min: 0.5 }}
         camera={{ position: [5.4 * distanceScale, 3.8 * distanceScale, 6.2 * distanceScale], fov: 40, near: 0.1, far: 100 }}
         gl={{
           antialias: true,
@@ -98,6 +100,7 @@ export default function SpecimenCanvas({
           if (interactive) setSelectedPartId(null);
         }}
       >
+        <AdaptiveDpr pixelated />
         <StudioEnvironment overridePreset={lightingOverride} />
         <CameraRig
           distanceScale={distanceScale}
